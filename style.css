@@ -2412,6 +2412,7 @@ input {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
+  border: 0;
   border-radius: 10px;
   background: #191c19;
   object-fit: contain;

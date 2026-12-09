@@ -6,6 +6,7 @@
   const musicPreferenceKey = 'ba_music_enabled_v1';
   let musicEnabled = localStorage.getItem(musicPreferenceKey) !== 'false';
   let tutorialPlaying = false;
+  let youtubeTutorialPlaying = false;
   let pageActive = true;
   let musicUnavailable = false;
   let musicStarting = false;
@@ -87,30 +88,30 @@
 
   function onPlayerStateChange(event) {
     if (event.data === window.YT.PlayerState.PLAYING) {
-      tutorialPlaying = true;
-      music.pause();
-      updateMusicControl();
+      youtubeTutorialPlaying = true;
     } else if (
       event.data === window.YT.PlayerState.PAUSED ||
       event.data === window.YT.PlayerState.ENDED
     ) {
-      tutorialPlaying = false;
-      playMusic();
-      updateMusicControl();
+      youtubeTutorialPlaying = false;
     }
+    updateNativeVideoState();
   }
 
   function updateNativeVideoState() {
     const videoIsPlaying = Array.from(document.querySelectorAll('video[data-tutorial-video]'))
       .some((video) => !video.paused && !video.ended);
-    tutorialPlaying = videoIsPlaying;
-    if (videoIsPlaying) {
+    tutorialPlaying = youtubeTutorialPlaying || videoIsPlaying;
+    if (tutorialPlaying) {
       music.pause();
-    } else {
-      playMusic();
-    }
+    } else playMusic();
     updateMusicControl();
   }
+
+  window.addEventListener('ba:youtube-player-state', (event) => {
+    youtubeTutorialPlaying = Boolean(event.detail && event.detail.playing);
+    updateNativeVideoState();
+  });
 
   document.addEventListener('play', (event) => {
     const video = event.target;

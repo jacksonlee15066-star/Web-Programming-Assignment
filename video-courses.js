@@ -2,7 +2,32 @@
   const STORAGE_KEY = 'ba_video_course_state_v1';
   const VIDEO_ROOT = 'Tutorial%20Videos%EF%BC%88%E6%95%99%E5%AD%A6%E8%A7%86%E9%A2%91%EF%BC%89';
   const video = (id, title, file) => ({ id, title, file });
+  const youtubeVideo = (id, title, youtubeId) => ({ id, title, youtubeId });
   const question = (text, answers, correct) => ({ text, answers, correct });
+  let youtubeApiPromise = null;
+
+  function loadYouTubeApi() {
+    if (window.YT && window.YT.Player) return Promise.resolve();
+    if (youtubeApiPromise) return youtubeApiPromise;
+
+    youtubeApiPromise = new Promise((resolve, reject) => {
+      const previousReady = window.onYouTubeIframeAPIReady;
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.async = true;
+      script.onerror = () => {
+        youtubeApiPromise = null;
+        reject(new Error('The YouTube player API could not be loaded.'));
+      };
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof previousReady === 'function') previousReady();
+        resolve();
+      };
+      document.head.appendChild(script);
+    });
+
+    return youtubeApiPromise;
+  }
 
   const courses = [
     {
@@ -12,13 +37,13 @@
       description: 'Get comfortable with Blender navigation, selection, transforms, collections and workspaces.',
       image: 'logo%20%26%20icon/fundamentals-banner.png',
       videos: [
-        video('interface-overview', 'Interface Overview', 'interface-overview-1080p.mp4'),
-        video('viewport-navigation', 'Viewport Navigation', 'Viewport Navigation.mp4'),
-        video('right-click-select', 'Right-click Selection', 'right-click-select-1080p.mp4'),
-        video('add-delete', 'Add and Delete Objects', 'Add & Delete.mp4'),
-        video('select-transform', 'Selecting and Transforming Objects', 'select-transform-1080p.mp4'),
-        video('collections', 'Organizing with Collections', 'collections-1080p.mp4'),
-        video('workspaces', 'Working with Workspaces', 'workspaces-1080p.mp4')
+        youtubeVideo('interface-overview', 'Interface Overview', 'C7XW3dfQADo'),
+        youtubeVideo('viewport-navigation', 'Viewport Navigation', 'JKm7ieyTNME'),
+        youtubeVideo('right-click-select', 'Right-click Selection', '2aG6VdxMSFU'),
+        youtubeVideo('add-delete', 'Add and Delete Objects', 'UFqPMB6FN3Q'),
+        youtubeVideo('select-transform', 'Selecting and Transforming Objects', 'J4RMKO42R4o'),
+        youtubeVideo('collections', 'Organizing with Collections', 'oALRyo9atc8'),
+        youtubeVideo('workspaces', 'Working with Workspaces', 'X8BO4PU6wz0')
       ],
       quiz: [
         question('What does middle-mouse dragging do in the 3D Viewport by default?', ['Orbit the view', 'Delete the selected object', 'Open the Add menu'], 0),
@@ -114,8 +139,8 @@
       description: 'Choose light types and arrange a simple three-point lighting setup for clear renders.',
       image: 'logo%20%26%20icon/rendering-thumbnail.png',
       videos: [
-        video('light-types', 'Light Types', 'light-types.mp4'),
-        video('three-point-lighting', 'Three-Point Lighting', 'three-point-lightingp.mp4')
+        youtubeVideo('light-types', 'Light Types', 'rRraYhC-jMk'),
+        youtubeVideo('three-point-lighting', 'Three-Point Lighting', 'QyP4AIZ_hsI')
       ],
       quiz: [
         question('Which light emits in all directions from one point?', ['Point light', 'Sun light', 'Area light'], 0),
@@ -232,6 +257,16 @@
   }
 
   function videoSource(course, lesson) {
+    if (lesson.youtubeId) {
+      const source = new URL(`https://www.youtube.com/embed/${lesson.youtubeId}`);
+      source.searchParams.set('enablejsapi', '1');
+      source.searchParams.set('playsinline', '1');
+      source.searchParams.set('rel', '0');
+      if (window.location.origin !== 'null') {
+        source.searchParams.set('origin', window.location.origin);
+      }
+      return source.toString();
+    }
     return `${VIDEO_ROOT}/${encodeURIComponent(course.folder)}/${encodeURIComponent(lesson.file)}`;
   }
 
@@ -412,6 +447,7 @@
     let activeCourse = null;
     let quizSession = null;
     let toastTimer;
+    const youtubePlayers = new Map();
 
     function showNotice(message) {
       notice.textContent = message;
@@ -555,19 +591,107 @@
       }
     }
 
-    function rememberLastPlayed(player, lesson) {
+    function rememberLastPlayed(currentTime, lesson, course) {
+      const playedCourse = course || activeCourse;
+      if (!playedCourse || !lesson) return;
       state.lastPlayed = {
-        courseId: activeCourse.id,
+        courseId: playedCourse.id,
         videoId: lesson.id,
-        currentTime: Math.max(0, Number(player.currentTime) || 0),
-        courseTitle: activeCourse.title,
+        currentTime: Math.max(0, Number(currentTime) || 0),
+        courseTitle: playedCourse.title,
         lessonTitle: lesson.title,
         updatedAt: Date.now()
       };
       saveProgress();
     }
 
+    function completeVideo(lesson, course) {
+      const completedCourse = course || activeCourse;
+      if (!completedCourse || !lesson) return;
+      const firstCompletion = !state.completedVideos.includes(lesson.id);
+      if (firstCompletion) state.completedVideos.push(lesson.id);
+      const nextLesson = completedCourse.videos.find((item) => !state.completedVideos.includes(item.id)) || lesson;
+      state.lastPlayed = {
+        courseId: completedCourse.id,
+        videoId: nextLesson.id,
+        currentTime: 0,
+        courseTitle: completedCourse.title,
+        lessonTitle: nextLesson.title,
+        updatedAt: Date.now()
+      };
+      saveProgress();
+      updateSummary();
+      if (activeCourse === completedCourse) updateCourseProgress();
+      if (firstCompletion) showToast('Lesson video completed');
+    }
+
+    function syncYouTubePlaybackState() {
+      const playing = Array.from(youtubePlayers.values()).some((player) =>
+        player.getPlayerState() === window.YT.PlayerState.PLAYING
+      );
+      window.dispatchEvent(new CustomEvent('ba:youtube-player-state', { detail: { playing } }));
+    }
+
+    function destroyYouTubePlayers() {
+      if (!youtubePlayers.size) return;
+      const players = Array.from(youtubePlayers.values());
+      youtubePlayers.clear();
+      players.forEach((player) => player.destroy());
+      window.dispatchEvent(new CustomEvent('ba:youtube-player-state', { detail: { playing: false } }));
+    }
+
+    function initializeYouTubePlayers(course) {
+      const frames = Array.from(lessonList.querySelectorAll('iframe[data-youtube-player]'));
+      if (!frames.length) return;
+
+      loadYouTubeApi().then(() => {
+        if (activeCourse !== course) return;
+        frames.forEach((frame) => {
+          if (!frame.isConnected) return;
+          const lesson = course.videos.find((item) => item.id === frame.dataset.videoId);
+          if (!lesson) return;
+          const player = new window.YT.Player(frame, {
+            events: {
+              onReady(event) {
+                const resumePosition = Number(frame.dataset.resumeAt) || 0;
+                if (resumePosition > 0) event.target.seekTo(resumePosition, true);
+              },
+              onStateChange(event) {
+                const playerState = window.YT.PlayerState;
+                if (event.data === playerState.PLAYING) {
+                  youtubePlayers.forEach((otherPlayer) => {
+                    if (
+                      otherPlayer !== event.target &&
+                      otherPlayer.getPlayerState() === playerState.PLAYING
+                    ) {
+                      otherPlayer.pauseVideo();
+                    }
+                  });
+                  lessonList.querySelectorAll('video[data-tutorial-video]').forEach((videoPlayer) => {
+                    if (!videoPlayer.paused) videoPlayer.pause();
+                  });
+                  rememberLastPlayed(event.target.getCurrentTime(), lesson, course);
+                } else if (event.data === playerState.PAUSED) {
+                  rememberLastPlayed(event.target.getCurrentTime(), lesson, course);
+                } else if (event.data === playerState.ENDED) {
+                  completeVideo(lesson, course);
+                }
+                syncYouTubePlaybackState();
+              }
+            }
+          });
+          youtubePlayers.set(lesson.id, player);
+        });
+      }).catch((error) => {
+        if (activeCourse === course) {
+          showNotice('YouTube videos could not be connected. Check your internet connection and reload the page.');
+        }
+        console.error('YouTube player initialization failed:', error);
+      });
+    }
+
     function renderLessons(requestedLessonId) {
+      destroyYouTubePlayers();
       lessonList.innerHTML = activeCourse.videos.map((lesson, index) => {
         const completed = state.completedVideos.includes(lesson.id);
         const source = videoSource(activeCourse, lesson);
@@ -582,14 +706,17 @@
             <div><span class="video-lesson-number">LESSON ${String(index + 1).padStart(2, '0')}</span><h3>${escapeHtml(lesson.title)}</h3></div>
             <span class="video-lesson-status${completed ? ' is-complete' : ''}" data-video-status="${lesson.id}">${completed ? 'Completed' : 'Watch to the end'}</span>
           </div>
-          <video class="tutorial-video" data-tutorial-video data-video-id="${lesson.id}" data-resume-at="${resumePosition}" controls playsinline preload="${resumePosition > 0 ? 'metadata' : 'none'}" poster="${activeCourse.image}">
-            <source src="${source}" type="video/mp4" />
-            Your browser does not support MP4 video playback.
-          </video>
+          ${lesson.youtubeId
+            ? `<iframe class="tutorial-video youtube-course-player" data-youtube-player data-video-id="${escapeHtml(lesson.id)}" data-resume-at="${resumePosition}" src="${source}" title="${escapeHtml(lesson.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+            : `<video class="tutorial-video" data-tutorial-video data-video-id="${escapeHtml(lesson.id)}" data-resume-at="${resumePosition}" controls playsinline preload="${resumePosition > 0 ? 'metadata' : 'none'}" poster="${activeCourse.image}">
+                <source src="${source}" type="video/mp4" />
+                Your browser does not support MP4 video playback.
+              </video>`}
           <p class="video-lesson-hint">${completed ? 'This video is complete. You can replay it any time.' : 'This lesson is marked complete when the video reaches the end.'}</p>
         </article>`;
       }).join('');
 
+      initializeYouTubePlayers(activeCourse);
       lessonList.querySelectorAll('video[data-tutorial-video]').forEach((player) => {
         const lesson = activeCourse.videos.find((item) => item.id === player.dataset.videoId);
         let lastSavedSecond = -1;
@@ -600,37 +727,18 @@
           }, { once: true });
           player.load();
         }
-        player.addEventListener('play', () => rememberLastPlayed(player, lesson));
+        player.addEventListener('play', () => rememberLastPlayed(player.currentTime, lesson));
         player.addEventListener('timeupdate', () => {
           const currentSecond = Math.floor(player.currentTime);
           if (currentSecond >= 0 && currentSecond % 5 === 0 && currentSecond !== lastSavedSecond) {
             lastSavedSecond = currentSecond;
-            rememberLastPlayed(player, lesson);
+            rememberLastPlayed(player.currentTime, lesson);
           }
         });
         player.addEventListener('pause', () => {
-          if (!player.ended) rememberLastPlayed(player, lesson);
+          if (!player.ended) rememberLastPlayed(player.currentTime, lesson);
         });
-        player.addEventListener('ended', () => {
-          const videoId = player.dataset.videoId;
-          const firstCompletion = !state.completedVideos.includes(videoId);
-          if (firstCompletion) state.completedVideos.push(videoId);
-          const nextLesson = activeCourse.videos.find((item) => !state.completedVideos.includes(item.id)) || lesson;
-          state.lastPlayed = {
-            courseId: activeCourse.id,
-            videoId: nextLesson.id,
-            currentTime: 0,
-            courseTitle: activeCourse.title,
-            lessonTitle: nextLesson.title,
-            updatedAt: Date.now()
-          };
-          saveProgress();
-          updateSummary();
-          updateCourseProgress();
-          if (firstCompletion) {
-            showToast('Lesson video completed');
-          }
-        });
+        player.addEventListener('ended', () => completeVideo(lesson));
       });
       updateCourseProgress();
     }
@@ -666,6 +774,9 @@
 
     lessonList.addEventListener('play', (event) => {
       if (!(event.target instanceof HTMLVideoElement)) return;
+      youtubePlayers.forEach((player) => {
+        if (player.getPlayerState() === window.YT.PlayerState.PLAYING) player.pauseVideo();
+      });
       lessonList.querySelectorAll('video').forEach((player) => {
         if (player !== event.target && !player.paused) player.pause();
       });
@@ -673,9 +784,19 @@
     window.addEventListener('pagehide', () => {
       if (!activeCourse) return;
       const playingVideo = Array.from(lessonList.querySelectorAll('video')).find((player) => !player.paused && !player.ended);
-      if (!playingVideo) return;
-      const lesson = activeCourse.videos.find((item) => item.id === playingVideo.dataset.videoId);
-      rememberLastPlayed(playingVideo, lesson);
+      if (playingVideo) {
+        const lesson = activeCourse.videos.find((item) => item.id === playingVideo.dataset.videoId);
+        rememberLastPlayed(playingVideo.currentTime, lesson);
+        return;
+      }
+      const playingYouTube = Array.from(youtubePlayers.entries()).find(([, player]) =>
+        player.getPlayerState() === window.YT.PlayerState.PLAYING
+      );
+      if (!playingYouTube) return;
+      const [videoId, player] = playingYouTube;
+      const lesson = activeCourse.videos.find((item) => item.id === videoId);
+      rememberLastPlayed(player.getCurrentTime(), lesson);
+      player.pauseVideo();
     });
 
     quizContent.addEventListener('click', (event) => {
