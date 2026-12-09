@@ -1,5 +1,5 @@
 (() => {
-  const music = new Audio('Audio & Sound Effects（网站音效）/Background Music 背景音乐看网站的学习的时候会有的音乐.mp3');
+  const music = new Audio('Audio & Sound Effects/background-music.mp3');
   music.loop = true;
   music.volume = 0.22;
 

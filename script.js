@@ -11,9 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const soundFiles = {
-    click: 'Audio & Sound Effects（网站音效）/点击按钮.mp3',
-    badge: 'Audio & Sound Effects（网站音效）/解锁徽章.mp3',
-    win: 'Audio & Sound Effects（网站音效）/freesound_community-level-win-6416.mp3'
+    click: 'Audio & Sound Effects/button-click.mp3',
+    badge: 'Audio & Sound Effects/achievement-unlocked.mp3',
+    win: 'Audio & Sound Effects/freesound_community-level-win-6416.mp3'
   };
 
   function playSound(name) {

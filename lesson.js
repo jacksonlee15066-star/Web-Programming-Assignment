@@ -61,7 +61,7 @@ document.querySelectorAll('[data-complete-lesson]').forEach((button) => {
         popup.classList.add('show');
         window.setTimeout(() => popup.classList.remove('show'), 4200);
         window.setTimeout(() => {
-          new Audio('Audio & Sound Effects（网站音效）/解锁徽章.mp3').play().catch(() => {});
+          new Audio('Audio & Sound Effects/achievement-unlocked.mp3').play().catch(() => {});
         }, 110);
       }, index * 4300);
     });
@@ -69,7 +69,7 @@ document.querySelectorAll('[data-complete-lesson]').forEach((button) => {
     button.textContent = 'Lesson completed ✓';
     button.disabled = true;
     window.setTimeout(() => {
-      new Audio('Audio & Sound Effects（网站音效）/Lesson Complete.mp3').play().catch(() => {});
+      new Audio('Audio & Sound Effects/lesson-complete.mp3').play().catch(() => {});
     }, 110);
   });
 });
