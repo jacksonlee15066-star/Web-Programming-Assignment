@@ -7,33 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 首次进入 Google 登录门户 -->
-  <div class="auth-gate" id="authGate">
-    <div class="auth-card">
-      <div class="auth-brand">
-        <div class="brand-logo"><i data-lucide="box"></i></div>
-        <span>Blender Academy</span>
-      </div>
-      <h2>Sign in with Google</h2>
-      <p>
-        Your progress starts at <b>0%</b> and increases automatically as you complete lessons and quizzes.
-      </p>
-      <div id="googleBtnContainer" class="google-gsi-box"></div>
-      <div class="fallback-login-box">
-        <p class="small-muted">Local testing (before adding Google Client ID):</p>
-        <div class="fallback-row">
-          <input type="text" id="fallbackName" placeholder="Google Display Name (e.g. Vei Sze)" />
-          <button type="button" class="btn btn-green" id="fallbackSignInBtn">Sign In</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 隐藏式左侧边栏（默认收起，点左上角三横线 ☰ 展开） -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="slide-drawer" id="slideDrawer" aria-label="Sidebar Menu">
     <div class="drawer-header">
@@ -51,29 +27,33 @@
 
     <nav class="drawer-nav">
       <a href="#top-hero" class="drawer-link active" data-close-drawer>
-        <i data-lucide="home"></i><span>Home</span>
+        <img src="Navigation icon/icon-home.png" alt="" /><span>Home</span>
       </a>
       <a href="#courses-section" class="drawer-link" data-close-drawer>
-        <i data-lucide="book-open"></i><span>Recommended Courses</span>
+        <img src="Navigation icon/icon-courses.png" alt="" /><span>Recommended Courses</span>
+      </a>
+      <a href="#lessons-section" class="drawer-link" data-close-drawer>
+        <img src="Navigation icon/icon-learning-paths.png" alt="" /><span>Learning Path</span>
       </a>
       <a href="#progress-section" class="drawer-link" data-close-drawer>
-        <i data-lucide="bar-chart-2"></i><span>Your Learning Progress</span>
+        <img src="Navigation icon/icon-my-learning.png" alt="" /><span>Your Learning Progress</span>
+      </a>
+      <button type="button" class="drawer-link drawer-btn" id="drawerCommunityBtn">
+        <img src="Navigation icon/icon-community.png" alt="" /><span>Community</span>
+      </button>
+      <a href="#achievements-section" class="drawer-link" data-close-drawer>
+        <img src="Navigation icon/icon-projects.png" alt="" /><span>Achievements</span>
       </a>
       <button type="button" class="drawer-link drawer-btn" id="drawerQuizBtn">
-        <i data-lucide="clipboard-check"></i><span>Blender Quiz (+20%)</span>
+        <img src="Navigation icon/icon-bookmarks.png" alt="" /><span>Blender Quiz (+20%)</span>
       </button>
       <button type="button" class="drawer-link drawer-btn" id="drawerChecklistBtn">
         <i data-lucide="check-square"></i><span>Progress Requirements</span>
       </button>
-      <button type="button" class="drawer-link drawer-btn" id="drawerResetBtn">
-        <i data-lucide="rotate-ccw"></i><span>Reset Progress to 0%</span>
-      </button>
     </nav>
   </aside>
 
-  <!-- 全屏布满的网站主容器 -->
   <div class="full-page">
-    <!-- 顶部 3D 工作室主视觉区 -->
     <header class="hero-stage" id="top-hero">
       <div class="hero-bg-overlay"></div>
 
@@ -95,11 +75,15 @@
         <nav class="top-nav">
           <a href="#top-hero" class="top-nav-link active">Home</a>
           <a href="#courses-section" class="top-nav-link">Courses</a>
+          <a href="#lessons-section" class="top-nav-link">Lessons</a>
           <button type="button" class="top-nav-link nav-link-btn" id="topCommunityBtn">Community</button>
-          <button type="button" class="top-nav-link nav-link-btn" id="topAboutBtn">About</button>
+          <a href="#about-section" class="top-nav-link">About</a>
         </nav>
 
         <div class="topbar-right">
+          <button type="button" class="top-icon-btn" id="musicToggleBtn" title="Toggle background music" aria-pressed="false">
+            <i data-lucide="volume-2"></i>
+          </button>
           <button type="button" class="top-icon-btn" id="topSearchBtn" title="Search courses">
             <i data-lucide="search"></i>
           </button>
@@ -107,9 +91,9 @@
             <i data-lucide="bell"></i>
             <span class="dot-badge" id="notifDot"></span>
           </button>
-          <button type="button" class="top-profile-btn" id="topProfileBtn" title="Google Account">
-            <span class="profile-avatar" id="userAvatar">G</span>
-            <span class="profile-name" id="userDisplayName">Account</span>
+          <button type="button" class="top-profile-btn" id="topProfileBtn" title="Sign in with Google">
+            <span class="profile-avatar" id="userAvatar"><i data-lucide="user"></i></span>
+            <span class="profile-name" id="userDisplayName">Sign in</span>
           </button>
         </div>
       </div>
@@ -135,7 +119,6 @@
       </div>
     </header>
 
-    <!-- 下方区域：左 4 张课程卡片 + 右侧 Your Learning Progress -->
     <main class="lower-grid">
       <section class="courses-column" id="courses-section">
         <div class="section-head">
@@ -151,95 +134,98 @@
         <div class="course-cards-grid" id="courseCardsGrid">
           <article class="course-card" data-title="blender fundamentals basic tools">
             <div class="card-media">
-              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=80" alt="Blender Fundamentals" />
-              <button type="button" class="media-play-btn" data-task="video_fundamentals" data-gain="10" data-course="Blender Fundamentals" data-lesson="Lesson 1: Interface & Basic Tools">
+              <img src="logo%20%26%20icon/fundamentals-banner.png" alt="Blender Fundamentals" />
+              <a class="media-play-btn" href="modelling.html" aria-label="Open Blender Fundamentals lesson">
                 <i data-lucide="play"></i>
-              </button>
+              </a>
             </div>
             <div class="card-body">
               <h3>Blender Fundamentals</h3>
               <p>Get started with Blender and its basic tools.</p>
+              <a class="full-lesson-link" href="modelling.html">Open lesson →</a>
               <div class="card-footer">
                 <div class="meta-pills">
                   <span class="pill pill-beginner">Beginner</span>
                   <span class="duration-text"><i data-lucide="clock"></i> ~20 min</span>
                 </div>
-                <button type="button" class="arrow-circle-btn" data-task="video_fundamentals" data-gain="10" data-course="Blender Fundamentals" data-lesson="Lesson 1: Interface & Basic Tools" aria-label="Start Blender Fundamentals">
+                <a class="arrow-circle-btn" href="modelling.html" aria-label="Open Blender Fundamentals lesson">
                   <i data-lucide="arrow-right"></i>
-                </button>
+                </a>
               </div>
             </div>
           </article>
 
           <article class="course-card" data-title="3d modelling objects step by step">
             <div class="card-media">
-              <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=700&q=80" alt="3D Modelling" />
-              <button type="button" class="media-play-btn" data-task="video_modelling" data-gain="15" data-course="3D Modelling" data-lesson="Lesson 2: Creating 3D Objects Step by Step">
+              <img src="logo%20%26%20icon/modelling-thumbnail.png" alt="3D Modelling" />
+              <a class="media-play-btn" href="modelling.html" aria-label="Open 3D Modelling lesson">
                 <i data-lucide="play"></i>
-              </button>
+              </a>
             </div>
             <div class="card-body">
               <h3>3D Modelling</h3>
               <p>Learn to create 3D objects step by step.</p>
+              <a class="full-lesson-link" href="modelling.html">Open lesson →</a>
               <div class="card-footer">
                 <div class="meta-pills">
                   <span class="pill pill-beginner">Beginner</span>
                   <span class="duration-text"><i data-lucide="clock"></i> ~35 min</span>
                 </div>
-                <button type="button" class="arrow-circle-btn" data-task="video_modelling" data-gain="15" data-course="3D Modelling" data-lesson="Lesson 2: Creating 3D Objects Step by Step" aria-label="Start 3D Modelling">
+                <a class="arrow-circle-btn" href="modelling.html" aria-label="Open 3D Modelling lesson">
                   <i data-lucide="arrow-right"></i>
-                </button>
+                </a>
               </div>
             </div>
           </article>
 
           <article class="course-card" data-title="materials texturing colour realistic">
             <div class="card-media">
-              <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=700&q=80" alt="Materials & Texturing" />
-              <button type="button" class="media-play-btn" data-task="video_materials" data-gain="15" data-course="Materials & Texturing" data-lesson="Lesson 3: Colour, Texture & Realistic Materials">
+              <img src="logo%20%26%20icon/Materials%20%26%20Texturing.png" alt="Materials & Texturing" />
+              <a class="media-play-btn" href="materials.html" aria-label="Open Materials and Texturing lesson">
                 <i data-lucide="play"></i>
-              </button>
+              </a>
             </div>
             <div class="card-body">
               <h3>Materials &amp; Texturing</h3>
               <p>Add colour, texture and realistic materials.</p>
+              <a class="full-lesson-link" href="materials.html">Open lesson →</a>
               <div class="card-footer">
                 <div class="meta-pills">
                   <span class="pill pill-intermediate">Intermediate</span>
                   <span class="duration-text"><i data-lucide="clock"></i> ~30 min</span>
                 </div>
-                <button type="button" class="arrow-circle-btn" data-task="video_materials" data-gain="15" data-course="Materials & Texturing" data-lesson="Lesson 3: Colour, Texture & Realistic Materials" aria-label="Start Materials & Texturing">
+                <a class="arrow-circle-btn" href="materials.html" aria-label="Open Materials and Texturing lesson">
                   <i data-lucide="arrow-right"></i>
-                </button>
+                </a>
               </div>
             </div>
           </article>
 
           <article class="course-card" data-title="3d animation models to life">
             <div class="card-media">
-              <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=700&q=80" alt="3D Animation" />
-              <button type="button" class="media-play-btn" data-task="video_animation" data-gain="20" data-course="3D Animation" data-lesson="Lesson 4: Keyframes & Bringing Models to Life">
+              <img src="logo%20%26%20icon/animation-thumbnail.png" alt="3D Animation" />
+              <a class="media-play-btn" href="animation.html" aria-label="Open 3D Animation lesson">
                 <i data-lucide="play"></i>
-              </button>
+              </a>
             </div>
             <div class="card-body">
               <h3>3D Animation</h3>
               <p>Bring your models to life with animation.</p>
+              <a class="full-lesson-link" href="animation.html">Open lesson →</a>
               <div class="card-footer">
                 <div class="meta-pills">
                   <span class="pill pill-intermediate">Intermediate</span>
                   <span class="duration-text"><i data-lucide="clock"></i> ~40 min</span>
                 </div>
-                <button type="button" class="arrow-circle-btn" data-task="video_animation" data-gain="20" data-course="3D Animation" data-lesson="Lesson 4: Keyframes & Bringing Models to Life" aria-label="Start 3D Animation">
+                <a class="arrow-circle-btn" href="animation.html" aria-label="Open 3D Animation lesson">
                   <i data-lucide="arrow-right"></i>
-                </button>
+                </a>
               </div>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- 右侧：Your Learning Progress -->
       <aside class="progress-column" id="progress-section">
         <div class="progress-panel">
           <div class="progress-panel-header">
@@ -270,42 +256,176 @@
         </div>
       </aside>
     </main>
-  </div>
 
-  <!-- 视频播放 / 占位弹窗 -->
-  <div class="modal-backdrop" id="videoModal">
-    <div class="modal-box">
-      <div class="modal-header">
+    <section class="achievements-section" id="achievements-section" aria-labelledby="achievements-title">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-accent-icon"><i data-lucide="trophy"></i></span>
+          <h2 id="achievements-title">Achievements</h2>
+        </div>
+        <span class="section-kicker" id="achievementCount">0 / 4 unlocked</span>
+      </div>
+      <div class="achievement-grid">
+        <article class="achievement-card" data-achievement="first_lesson">
+          <img src="Achievement Badges icon/badge-first-lesson.png" alt="First Lesson achievement badge" />
+          <div><h3>First Lesson</h3><p>Complete your first lesson.</p></div>
+        </article>
+        <article class="achievement-card" data-achievement="model_maker">
+          <img src="Achievement Badges icon/badge-model-maker.png" alt="Model Maker achievement badge" />
+          <div><h3>Model Maker</h3><p>Complete the modelling lesson.</p></div>
+        </article>
+        <article class="achievement-card" data-achievement="texture_pro">
+          <img src="Achievement Badges icon/badge-texture-pro.png" alt="Texture Pro achievement badge" />
+          <div><h3>Texture Pro</h3><p>Complete the materials lesson.</p></div>
+        </article>
+        <article class="achievement-card" data-achievement="animator">
+          <img src="Achievement Badges icon/badge-animator.png" alt="Animator achievement badge" />
+          <div><h3>Animator</h3><p>Complete the animation lesson.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="learning-path" id="lessons-section" aria-labelledby="lessons-title">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-accent-icon"><i data-lucide="graduation-cap"></i></span>
+          <h2 id="lessons-title">Blender Learning Path</h2>
+        </div>
+        <span class="section-kicker">Three step-by-step lesson pages</span>
+      </div>
+
+      <nav class="lesson-nav" aria-label="Lesson pages">
+        <a href="modelling.html">01 · Modelling</a>
+        <a href="materials.html">02 · Materials</a>
+        <a href="animation.html">03 · Animation</a>
+      </nav>
+      <p class="video-note">Open each lesson page for guided steps, then watch its tutorial on YouTube when you’re ready.</p>
+
+      <article class="lesson-page" id="lesson-modelling">
+        <div class="lesson-copy">
+          <span class="lesson-number">LESSON 01 · BEGINNER</span>
+          <h3>Build your first 3D object</h3>
+          <p>Start with Blender’s 3D viewport. Objects are built from vertices, edges and faces; edit these components to shape a simple object, then use modifiers to refine it.</p>
+          <ul class="lesson-points">
+            <li>Navigate the viewport with orbit, pan and zoom.</li>
+            <li>Use Edit Mode to extrude, scale and bevel geometry.</li>
+            <li>Keep the model simple and save a new version often.</li>
+          </ul>
+          <a class="text-link-btn lesson-resource" href="https://www.blender.org/support/tutorials/" target="_blank" rel="noopener noreferrer">Explore Blender tutorials ↗</a>
+          <a class="full-lesson-link" href="modelling.html">Open the full modelling lesson →</a>
+        </div>
+        <div class="lesson-media">
+          <img class="lesson-image" src="logo%20%26%20icon/modelling-thumbnail.png" alt="3D modelling lesson artwork" loading="lazy" />
+          <a class="btn btn-cream tutorial-link" data-tutorial-link href="https://www.youtube.com/watch?v=nIoXOplUvAw" target="_blank" rel="noopener noreferrer"><i data-lucide="play-circle"></i> Watch modelling tutorial ↗</a>
+        </div>
+      </article>
+
+      <article class="lesson-page lesson-page-reverse" id="lesson-materials">
+        <div class="lesson-copy">
+          <span class="lesson-number">LESSON 02 · MATERIALS &amp; TEXTURING</span>
+          <h3>Give your model colour and character</h3>
+          <p>A material describes how a surface responds to light. In Blender, connect a Principled BSDF shader to the Material Output, then adjust base colour, roughness and metallic values.</p>
+          <ul class="lesson-points">
+            <li>Choose a base colour that supports the object’s purpose.</li>
+            <li>Use roughness to control how sharp reflections appear.</li>
+            <li>Add lighting and preview the result before rendering.</li>
+          </ul>
+          <a class="text-link-btn lesson-resource" href="https://www.blender.org/support/tutorials/" target="_blank" rel="noopener noreferrer">Explore Blender tutorials ↗</a>
+          <a class="full-lesson-link" href="materials.html">Open the full materials lesson →</a>
+        </div>
+        <div class="lesson-media">
+          <img class="lesson-image" src="logo%20%26%20icon/Materials%20%26%20Texturing.png" alt="Materials and texturing lesson artwork" loading="lazy" />
+          <a class="btn btn-cream tutorial-link" data-tutorial-link href="https://www.youtube.com/watch?v=nIoXOplUvAw" target="_blank" rel="noopener noreferrer"><i data-lucide="play-circle"></i> Watch materials tutorial ↗</a>
+        </div>
+      </article>
+
+      <article class="lesson-page" id="lesson-animation">
+        <div class="lesson-copy">
+          <span class="lesson-number">LESSON 03 · ANIMATION</span>
+          <h3>Animate with keyframes</h3>
+          <p>Animation records changes over time. Set an object’s starting transform, insert a keyframe, move to another frame, change its position or rotation and insert a second keyframe.</p>
+          <ul class="lesson-points">
+            <li>Use the timeline to choose when a change happens.</li>
+            <li>Keyframe location, rotation or scale to create movement.</li>
+            <li>Preview playback and adjust timing for a clear result.</li>
+          </ul>
+          <a class="text-link-btn lesson-resource" href="https://www.blender.org/support/tutorials/" target="_blank" rel="noopener noreferrer">Explore Blender tutorials ↗</a>
+          <a class="full-lesson-link" href="animation.html">Open the full animation lesson →</a>
+        </div>
+        <div class="lesson-media">
+          <img class="lesson-image" src="logo%20%26%20icon/animation-thumbnail.png" alt="3D animation lesson artwork" loading="lazy" />
+          <a class="btn btn-cream tutorial-link" data-tutorial-link href="https://www.youtube.com/watch?v=nIoXOplUvAw" target="_blank" rel="noopener noreferrer"><i data-lucide="play-circle"></i> Watch animation tutorial ↗</a>
+        </div>
+      </article>
+
+      <section class="interactive-workshop" aria-labelledby="workflow-title">
+        <div class="workshop-copy">
+          <span class="lesson-number">INTERACTIVE INFOGRAPHIC</span>
+          <h3 id="workflow-title">From idea to finished render</h3>
+          <p>Select each stage to explore a practical 3D workflow.</p>
+          <div class="workflow-steps" role="group" aria-label="3D workflow stages">
+            <button type="button" class="workflow-step active" aria-pressed="true" data-workflow-step="0"><span>01</span> Model</button>
+            <button type="button" class="workflow-step" aria-pressed="false" data-workflow-step="1"><span>02</span> Material</button>
+            <button type="button" class="workflow-step" aria-pressed="false" data-workflow-step="2"><span>03</span> Animate</button>
+            <button type="button" class="workflow-step" aria-pressed="false" data-workflow-step="3"><span>04</span> Render</button>
+          </div>
+          <p class="workflow-detail" id="workflowDetail" aria-live="polite">Shape the object with mesh edits and modifiers. Keep the silhouette readable before adding detail.</p>
+        </div>
+        <img src="logo%20%26%20icon/interactive-challenge.png" alt="Illustration for the interactive 3D workflow" loading="lazy" />
+      </section>
+
+      <div class="quiz-callout">
         <div>
-          <span class="modal-tag" id="videoModalCourse">Course</span>
-          <h3 id="videoModalTitle">Lesson Video</h3>
+          <span class="lesson-number">CHECK YOUR KNOWLEDGE</span>
+          <h3>Ready for a quick Blender quiz?</h3>
+          <p>Answer three questions and get feedback as you go.</p>
         </div>
-        <button type="button" class="icon-btn" id="closeVideoModalBtn"><i data-lucide="x"></i></button>
+        <button type="button" class="btn btn-green" id="lessonQuizBtn"><i data-lucide="clipboard-check"></i> Start the quiz</button>
       </div>
+    </section>
 
-      <div class="video-box">
-        <div class="video-placeholder-inner">
-          <i data-lucide="film"></i>
-          <p id="videoPlaceholderDesc">Tutorial Video Placeholder — ready for your Blender video.</p>
-          <span class="video-timer" id="videoTimerLabel">00:00 / 05:00</span>
+    <section class="community-section" id="community-section" aria-labelledby="community-title">
+      <div class="community-heading">
+        <div>
+          <span class="lesson-number">BLENDER LEARNER COMMUNITY</span>
+          <h2 id="community-title">Learn together</h2>
+          <p>Ask questions, share progress and help other learners.</p>
         </div>
-        <div class="video-progress-track">
-          <div class="video-progress-fill" id="videoSimProgress" style="width: 0%;"></div>
-        </div>
+        <div class="community-live-label"><span></span> Live community</div>
       </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn btn-cream" id="togglePlaySimBtn">
-          <i data-lucide="play"></i> Play Video
-        </button>
-        <button type="button" class="btn btn-green" id="completeVideoBtn">
-          Complete Video (<span id="videoGainLabel">+10%</span>)
-        </button>
+      <div class="community-auth-row">
+        <span id="communityUserLabel">Guest</span>
+        <button type="button" class="btn btn-green btn-xs" id="googleSignInBtn">Sign in with Google</button>
       </div>
-    </div>
+      <div id="communitySetupNotice" class="community-empty">
+        Connecting to the live Firebase community...
+      </div>
+      <div class="community-compose">
+        <input type="text" id="communityPostInput" maxlength="280" placeholder="Share a question or learning update..." />
+        <button type="button" class="btn btn-green" id="communityPostBtn"><i data-lucide="send"></i> Post</button>
+      </div>
+      <div class="community-feed" id="communityFeed" aria-live="polite"></div>
+    </section>
   </div>
 
-  <!-- 信息 / Quiz 弹窗 -->
+  <section class="about-section" id="about-section" aria-labelledby="about-title">
+    <div class="about-content">
+      <div class="about-brand"><span class="hero-brand-icon"><i data-lucide="box"></i></span><strong>Blender Academy</strong></div>
+      <h2 id="about-title">About us</h2>
+      <p>Blender Academy is a friendly learning space for anyone exploring 3D modelling, materials and animation. Learn one practical skill at a time, track your progress and grow with the community.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#top-hero">Home</a>
+        <a href="#courses-section">Courses</a>
+        <a href="#lessons-section">Learning path</a>
+        <a href="#community-section">Community</a>
+      </nav>
+    </div>
+    <footer class="site-footer">
+      <span>© <span id="footerYear"></span> Blender Academy</span>
+      <span>Keep learning. Keep creating.</span>
+    </footer>
+  </section>
+
   <div class="modal-backdrop" id="infoModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -320,7 +440,12 @@
   </div>
 
   <div class="toast" id="toastBox"></div>
+  <div class="achievement-popup" id="achievementPopup" role="status" aria-live="polite">
+    <img id="achievementPopupBadge" src="" alt="" />
+    <div><span>Achievement unlocked</span><strong id="achievementPopupName"></strong></div>
+  </div>
 
+  <script src="site-audio.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
