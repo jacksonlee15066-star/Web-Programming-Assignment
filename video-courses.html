@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Follow Blender video courses in order, then pass a 10-question quiz to unlock the next topic." />
+  <title>Guided Video Courses | Blender Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="full-page">
+    <header class="lesson-site-header">
+      <a class="lesson-site-brand" href="index.html">Blender Academy</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#video-courses-section" aria-current="page">Video Courses</a>
+        <a href="index.html#about-section">About</a>
+      </nav>
+      <button type="button" class="top-icon-btn music-toggle-btn" id="musicToggleBtn" aria-pressed="true" aria-label="Turn background music off" title="Turn background music off">
+        <i data-lucide="volume-2" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <main class="standalone-lesson video-course-main" id="videoCoursePage">
+      <span class="lesson-number">BLENDER VIDEO COURSES</span>
+      <h1>Learn Blender, one topic at a time</h1>
+      <p class="standalone-lesson-intro">Watch each lesson video to the end. When every video in a topic is complete, take its 10-question quiz. Score 7/10 or higher to unlock the next topic. You can retry quizzes as often as you need.</p>
+
+      <div class="video-course-summary" id="videoCourseSummary" aria-live="polite"></div>
+      <div class="video-course-notice" id="videoCourseNotice" role="status" hidden></div>
+      <div class="video-course-grid" id="videoCourseGrid" aria-label="Blender video course topics"></div>
+
+      <section class="video-course-detail" id="videoCourseDetail" aria-labelledby="activeCourseTitle" hidden>
+        <div class="video-course-detail-heading">
+          <div>
+            <span class="lesson-number" id="activeCourseMeta"></span>
+            <h2 id="activeCourseTitle"></h2>
+            <p id="activeCourseDescription"></p>
+          </div>
+          <button type="button" class="btn btn-cream" id="backToVideoCourses">All topics</button>
+        </div>
+        <div class="video-course-progress">
+          <div class="video-course-progress-label">
+            <span id="activeCourseProgressText"></span>
+            <span id="activeCourseProgressPercent"></span>
+          </div>
+          <div class="video-course-progress-track" aria-hidden="true"><span id="activeCourseProgressFill"></span></div>
+        </div>
+        <div class="video-lesson-grid" id="videoLessonList"></div>
+
+        <section class="category-quiz" id="categoryQuiz" aria-labelledby="categoryQuizTitle" hidden>
+          <span class="lesson-number">COURSE CHECKPOINT</span>
+          <h3 id="categoryQuizTitle">10-question topic quiz</h3>
+          <p>Answer all 10 questions. You need at least 7 correct answers to unlock the next topic.</p>
+          <div id="categoryQuizContent"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="videoCourseToast" role="status" aria-live="polite"></div>
+  <div class="achievement-popup" id="achievementPopup" role="status" aria-live="polite">
+    <img id="achievementPopupBadge" src="" alt="" />
+    <div><span>Achievement unlocked</span><strong id="achievementPopupName"></strong></div>
+  </div>
+  <script src="site-audio.js"></script>
+  <script src="video-courses.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blender Academy | Learn 3D Modelling, Materials and Animation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="slide-drawer" id="slideDrawer" aria-label="Sidebar Menu">
+    <div class="drawer-header">
+      <div class="brand">
+        <div class="brand-logo"><i data-lucide="box"></i></div>
+        <div class="brand-text">
+          <span>Blender</span>
+          <span>Academy</span>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Close menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="#top-hero" class="drawer-link active" data-close-drawer>
+        <img src="Navigation icon/icon-home.png" alt="" /><span>Home</span>
+      </a>
+      <a href="#courses-section" class="drawer-link" data-close-drawer>
+        <img src="Navigation icon/icon-courses.png" alt="" /><span>Continue Learning</span>
+      </a>
+      <a href="#video-courses-section" class="drawer-link" data-close-drawer>
+        <img src="Navigation icon/icon-learning-paths.png" alt="" /><span>Video Courses</span>
+      </a>
+      <a href="#progress-section" class="drawer-link" data-close-drawer>
+        <img src="Navigation icon/icon-my-learning.png" alt="" /><span>Your Learning Progress</span>
+      </a>
+      <button type="button" class="drawer-link drawer-btn" id="drawerCommunityBtn">
+        <img src="Navigation icon/icon-community.png" alt="" /><span>Community</span>
+      </button>
+      <a href="#achievements-section" class="drawer-link" data-close-drawer>
+        <img src="Navigation icon/icon-projects.png" alt="" /><span>Achievements</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="full-page">
+    <header class="hero-stage" id="top-hero">
+      <div class="hero-bg-overlay"></div>
+
+      <div class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="Open menu" title="Menu">
+            <i data-lucide="menu"></i>
+          </button>
+
+          <a href="#top-hero" class="hero-brand">
+            <span class="hero-brand-icon"><i data-lucide="box"></i></span>
+            <span class="hero-brand-text">
+              <strong>Blender Academy</strong>
+              <small>3D Modelling · Materials · Animation</small>
+            </span>
+          </a>
+        </div>
+
+        <nav class="top-nav">
+          <a href="#top-hero" class="top-nav-link active">Home</a>
+          <a href="#courses-section" class="top-nav-link">Continue Learning</a>
+          <a href="#video-courses-section" class="top-nav-link">Video Courses</a>
+          <button type="button" class="top-nav-link nav-link-btn" id="topCommunityBtn">Community</button>
+          <a href="#about-section" class="top-nav-link">About</a>
+        </nav>
+
+        <div class="topbar-right">
+          <button type="button" class="top-icon-btn" id="topSearchBtn" title="Search courses">
+            <i data-lucide="search"></i>
+          </button>
+          <button type="button" class="top-icon-btn" id="topNotifBtn" title="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="dot-badge" id="notifDot"></span>
+          </button>
+          <button type="button" class="top-icon-btn music-toggle-btn" id="musicToggleBtn" aria-pressed="true" aria-label="Turn background music off" title="Turn background music off">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="top-profile-btn" id="topProfileBtn" title="Sign in with Google">
+            <span class="profile-avatar" id="userAvatar"><i data-lucide="user"></i></span>
+            <span class="profile-name" id="userDisplayName">Sign in</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-drawer" id="searchDrawer">
+        <input type="text" id="courseSearchInput" placeholder="Search courses: Introduction, Modeling, Texturing, Shading, Lighting, Rigging, Rendering..." />
+        <button type="button" class="btn btn-green btn-xs" id="clearSearchBtn">Clear</button>
+      </div>
+
+      <div class="hero-copy">
+        <h1 class="hero-title">Blender<br />Academy</h1>
+        <p class="hero-subtitle">
+          Learn 3D modelling, materials and animation with Blender, step by step.
+        </p>
+        <div class="hero-cta-group">
+          <button type="button" class="btn btn-green" id="heroStartBtn">
+            <i data-lucide="play"></i> Start Learning
+          </button>
+          <a href="#courses-section" class="btn btn-cream">
+            <i data-lucide="book-open"></i> Continue Learning
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="lower-grid">
+      <section class="courses-column" id="courses-section">
+        <div class="section-head">
+          <div class="section-title-group">
+            <span class="section-accent-icon"><i data-lucide="sparkles"></i></span>
+            <h2>Continue Learning</h2>
+          </div>
+        </div>
+
+        <div class="course-cards-grid continue-learning-grid" id="courseCardsGrid"></div>
+      </section>
+
+      <aside class="progress-column" id="progress-section">
+        <div class="progress-panel">
+          <div class="progress-panel-header">
+            <span class="progress-bar-icon"><i data-lucide="bar-chart-2"></i></span>
+            <h2>Your Learning Progress</h2>
+          </div>
+
+          <div class="progress-ring-row">
+            <div class="ring-chart" id="ringChart" style="--pct: 0;">
+              <span id="ringPercentLabel">0%</span>
+            </div>
+            <div class="ring-summary">
+              <strong id="completedTasksCount">0 / 31 Videos</strong>
+              <span>Completed</span>
+              <div class="ring-subbar">
+                <div class="ring-subbar-fill" id="ringSubbarFill" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-green btn-continue-full" id="continueLearningBtn">
+            <i data-lucide="play"></i> Continue Learning
+          </button>
+
+          <p class="auto-progress-hint">
+            Pick up where you left off. Completed videos count toward your learning progress.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <section class="video-courses-section" id="video-courses-section" aria-labelledby="video-courses-title">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-accent-icon"><i data-lucide="circle-play"></i></span>
+          <h2 id="video-courses-title">Guided Video Courses</h2>
+        </div>
+        <span class="section-kicker">7 topics · 31 videos</span>
+      </div>
+      <p class="video-courses-intro">Complete every video in a topic, then pass its 10-question quiz with at least 7 correct answers to unlock the next topic.</p>
+      <div class="course-cards-grid video-course-home-grid" id="videoCourseCards"></div>
+    </section>
+
+    <section class="achievements-section" id="achievements-section" aria-labelledby="achievements-title">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-accent-icon"><i data-lucide="trophy"></i></span>
+          <h2 id="achievements-title">Achievements</h2>
+        </div>
+        <span class="section-kicker" id="achievementCount">0 / 4 unlocked</span>
+      </div>
+      <div class="achievement-grid">
+        <article class="achievement-card" data-achievement="first_lesson">
+          <img src="Achievement Badges icon/badge-first-lesson.png" alt="First Lesson achievement badge" />
+          <div><h3>First Lesson</h3><p>Complete your first lesson.</p></div>
+        </article>
+        <article class="achievement-card" data-achievement="model_maker">
+          <img src="Achievement Badges icon/badge-model-maker.png" alt="Model Maker achievement badge" />
+          <div><h3>Model Maker</h3>          <p>Finish the 3D Modeling topic and pass its quiz.</p></div>
+        </article>
+        <article class="achievement-card" data-achievement="texture_pro">
+          <img src="Achievement Badges icon/badge-texture-pro.png" alt="Texture Pro achievement badge" />
+          <div><h3>Texture Pro</h3>          <p>Finish the Texturing &amp; UVs topic and pass its quiz.</p></div>
+        </article>
+        <article class="achievement-card" data-achievement="animator">
+          <img src="Achievement Badges icon/badge-animator.png" alt="Animator achievement badge" />
+          <div><h3>Animator</h3>          <p>Finish the Rigging &amp; Constraints topic and pass its quiz.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="learning-path" id="lessons-section" aria-labelledby="lessons-title">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-accent-icon"><i data-lucide="graduation-cap"></i></span>
+          <h2 id="lessons-title">Blender Learning Path</h2>
+        </div>
+        <span class="section-kicker">Seven topics · 31 tutorial videos</span>
+      </div>
+
+      <nav class="lesson-nav" aria-label="Blender learning topics">
+        <a href="video-courses.html?category=introduction">01 · Introduction</a>
+        <a href="video-courses.html?category=modeling">02 · Modeling</a>
+        <a href="video-courses.html?category=texturing">03 · Texturing &amp; UVs</a>
+        <a href="video-courses.html?category=shading">04 · Shading</a>
+        <a href="video-courses.html?category=lighting">05 · Lighting</a>
+        <a href="video-courses.html?category=rigging">06 · Rigging</a>
+        <a href="video-courses.html?category=rendering">07 · Rendering</a>
+      </nav>
+      <p class="video-note">Follow the topics in order. Complete a topic’s local tutorial videos and pass its quiz to unlock the next one.</p>
+
+      <h3 class="learning-path-subheading">Supplementary written guides</h3>
+      <article class="lesson-page" id="lesson-modelling">
+        <div class="lesson-copy">
+          <span class="lesson-number">GUIDE 01 · 3D MODELING</span>
+          <h3>Shape a mesh with core modeling tools</h3>
+          <p>Build forms from vertices, edges and faces. Start with a simple mesh, then refine its silhouette with extrusion, loop cuts and bevels.</p>
+          <ul class="lesson-points">
+            <li>Choose the right vertex, edge or face selection mode.</li>
+            <li>Use Extrude and Loop Cut to add and shape geometry.</li>
+            <li>Bevel sharp edges and review the silhouette before adding detail.</li>
+          </ul>
+          <a class="text-link-btn lesson-resource" href="https://www.blender.org/support/tutorials/" target="_blank" rel="noopener noreferrer">Explore Blender tutorials ↗</a>
+          <a class="full-lesson-link" href="video-courses.html?category=modeling">Continue with the 3D Modeling videos →</a>
+        </div>
+        <div class="lesson-media">
+          <img class="lesson-image" src="logo%20%26%20icon/modelling-thumbnail.png" alt="3D modelling lesson artwork" loading="lazy" />
+        </div>
+      </article>
+
+      <article class="lesson-page lesson-page-reverse" id="lesson-materials">
+        <div class="lesson-copy">
+          <span class="lesson-number">GUIDE 02 · TEXTURING &amp; UVS</span>
+          <h3>Prepare clean UVs for textures</h3>
+          <p>A UV map lays a mesh surface out in 2D so an image can fit it. Mark seams where the surface can open, unwrap the mesh, and inspect the islands before painting or applying a texture.</p>
+          <ul class="lesson-points">
+            <li>Place seams along less-visible edges where possible.</li>
+            <li>Use a checker texture to spot stretching and distortion.</li>
+            <li>Keep UV island scale consistent for even texture detail.</li>
+          </ul>
+          <a class="text-link-btn lesson-resource" href="https://www.blender.org/support/tutorials/" target="_blank" rel="noopener noreferrer">Explore Blender tutorials ↗</a>
+          <a class="full-lesson-link" href="video-courses.html?category=texturing">Continue with the Texturing &amp; UV videos →</a>
+        </div>
+        <div class="lesson-media">
+          <img class="lesson-image" src="logo%20%26%20icon/Materials%20%26%20Texturing.png" alt="UV mapping and texturing lesson artwork" loading="lazy" />
+        </div>
+      </article>
+
+      <article class="lesson-page" id="lesson-animation">
+        <div class="lesson-copy">
+          <span class="lesson-number">GUIDE 03 · RIGGING &amp; CONSTRAINTS</span>
+          <h3>Build a rig that moves predictably</h3>
+          <p>An armature provides bones that can control a mesh. A clear hierarchy, useful constraints and inverse kinematics make a rig easier to pose and maintain.</p>
+          <ul class="lesson-points">
+            <li>Organize bones into a hierarchy that matches the movement.</li>
+            <li>Parent the mesh to the armature so posing can deform it.</li>
+            <li>Use inverse kinematics and constraints to guide controls.</li>
+          </ul>
+          <a class="text-link-btn lesson-resource" href="https://www.blender.org/support/tutorials/" target="_blank" rel="noopener noreferrer">Explore Blender tutorials ↗</a>
+          <a class="full-lesson-link" href="video-courses.html?category=rigging">Continue with the Rigging &amp; Constraints videos →</a>
+        </div>
+        <div class="lesson-media">
+          <img class="lesson-image" src="logo%20%26%20icon/animation-thumbnail.png" alt="Rigging and animation lesson artwork" loading="lazy" />
+        </div>
+      </article>
+
+      <section class="interactive-workshop" aria-labelledby="workflow-title">
+        <div class="workshop-copy">
+          <span class="lesson-number">INTERACTIVE INFOGRAPHIC</span>
+          <h3 id="workflow-title">From idea to finished render</h3>
+          <p>Select each stage to explore a practical 3D workflow.</p>
+          <div class="workflow-steps" role="group" aria-label="3D workflow stages">
+            <button type="button" class="workflow-step active" aria-pressed="true" aria-controls="workflowDetail workflowImage" data-workflow-step="0"><span>01</span> Intro</button>
+            <button type="button" class="workflow-step" aria-pressed="false" aria-controls="workflowDetail workflowImage" data-workflow-step="1"><span>02</span> Model</button>
+            <button type="button" class="workflow-step" aria-pressed="false" aria-controls="workflowDetail workflowImage" data-workflow-step="2"><span>03</span> Texture</button>
+            <button type="button" class="workflow-step" aria-pressed="false" aria-controls="workflowDetail workflowImage" data-workflow-step="3"><span>04</span> Shade</button>
+            <button type="button" class="workflow-step" aria-pressed="false" aria-controls="workflowDetail workflowImage" data-workflow-step="4"><span>05</span> Light</button>
+            <button type="button" class="workflow-step" aria-pressed="false" aria-controls="workflowDetail workflowImage" data-workflow-step="5"><span>06</span> Rig</button>
+            <button type="button" class="workflow-step" aria-pressed="false" aria-controls="workflowDetail workflowImage" data-workflow-step="6"><span>07</span> Render</button>
+          </div>
+          <p class="workflow-detail" id="workflowDetail" aria-live="polite">Learn the interface and navigation tools before moving on to mesh modeling.</p>
+          <a class="workflow-topic-link" id="workflowTopicLink" href="video-courses.html?category=introduction">Open this topic</a>
+          <div class="workflow-controls">
+            <span class="workflow-position" id="workflowPosition" aria-live="polite">Stage 1 of 7: Introduction</span>
+            <div class="workflow-navigation">
+              <button type="button" class="workflow-nav-btn" id="workflowPrevious" disabled>Previous</button>
+              <button type="button" class="workflow-nav-btn" id="workflowNext">Next stage</button>
+            </div>
+          </div>
+        </div>
+        <img id="workflowImage" src="logo%20%26%20icon/modelling-thumbnail.png" alt="Blender modelling workflow illustration" loading="lazy" />
+      </section>
+
+    </section>
+
+    <section class="community-section" id="community-section" aria-labelledby="community-title">
+      <div class="community-heading">
+        <div>
+          <span class="lesson-number">BLENDER LEARNER COMMUNITY</span>
+          <h2 id="community-title">Learn together</h2>
+          <p>Ask questions, share progress and help other learners.</p>
+        </div>
+      </div>
+      <div class="community-auth-row">
+        <span id="communityUserLabel">Guest</span>
+        <button type="button" class="btn btn-green btn-xs" id="googleSignInBtn">Sign in with Google</button>
+      </div>
+      <div id="communitySetupNotice" class="community-empty">
+        Connecting to the live Firebase community...
+      </div>
+      <div class="community-compose">
+        <input type="text" id="communityPostInput" maxlength="280" placeholder="Share a question or learning update..." />
+        <button type="button" class="btn btn-green" id="communityPostBtn"><i data-lucide="send"></i> Post</button>
+      </div>
+      <div class="community-feed" id="communityFeed" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="about-section" id="about-section" aria-labelledby="about-title">
+    <div class="about-content">
+      <div class="about-brand"><span class="hero-brand-icon"><i data-lucide="box"></i></span><strong>Blender Academy</strong></div>
+      <h2 id="about-title">About us</h2>
+      <p>Blender Academy is a friendly learning space for anyone exploring 3D modelling, materials and animation. Learn one practical skill at a time, track your progress and grow with the community.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#top-hero">Home</a>
+        <a href="#courses-section">Courses</a>
+        <a href="#video-courses-section">Video courses</a>
+        <a href="#community-section">Community</a>
+      </nav>
+    </div>
+    <footer class="site-footer">
+      <span>© <span id="footerYear"></span> Blender Academy</span>
+      <span>Keep learning. Keep creating.</span>
+    </footer>
+  </section>
+
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Blender Academy</h3>
+        <button type="button" class="icon-btn" id="closeInfoModalBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div id="infoModalBody" class="info-modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-green" id="closeInfoDoneBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+  <div class="achievement-popup" id="achievementPopup" role="status" aria-live="polite">
+    <img id="achievementPopupBadge" src="" alt="" />
+    <div><span>Achievement unlocked</span><strong id="achievementPopupName"></strong></div>
+  </div>
+
+  <script src="site-audio.js"></script>
+  <script src="video-courses.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn Blender viewport navigation, mesh editing and beginner 3D modelling." />
+  <title>3D Modelling Lesson | Blender Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="full-page">
+    <header class="lesson-site-header">
+      <a class="lesson-site-brand" href="index.html">Blender Academy</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="modelling.html" aria-current="page">Modelling</a>
+        <a href="materials.html">Materials</a>
+        <a href="animation.html">Animation</a>
+      </nav>
+    </header>
+    <main class="standalone-lesson">
+      <span class="lesson-number">LESSON 01 · BEGINNER</span>
+      <h1>Build your first 3D object</h1>
+      <p class="standalone-lesson-intro">Learn how Blender represents 3D shapes and practise a simple modelling workflow. Begin with a primitive, edit its mesh, then inspect the result from different viewpoints.</p>
+      <article class="lesson-page">
+        <div class="lesson-copy">
+          <h2>Understand the viewport and mesh</h2>
+          <p>The 3D Viewport is where you inspect and edit a scene. A mesh is made from vertices, edges and faces. In Edit Mode, select components and transform them to change the shape.</p>
+          <ul class="lesson-points">
+            <li>Orbit with the middle mouse button; zoom to inspect details.</li>
+            <li>Use <b>G</b> to move, <b>S</b> to scale and <b>E</b> to extrude.</li>
+            <li>Use bevels sparingly to soften sharp edges.</li>
+            <li>Apply a modifier such as Bevel non-destructively when possible.</li>
+          </ul>
+          <a class="text-link-btn lesson-resource" href="https://www.blender.org/support/tutorials/" target="_blank" rel="noopener noreferrer">More Blender tutorials ↗</a>
+          <div class="lesson-practice">
+            <h2>Try it: model a simple cup</h2>
+            <ol>
+              <li>Add a cylinder and enter Edit Mode.</li>
+              <li>Select the top face, extrude it upward, then scale it inward.</li>
+              <li>Orbit around the cup and add a small bevel to the rim.</li>
+            </ol>
+          </div>
+          <button type="button" class="btn btn-green lesson-complete-btn" data-complete-lesson data-task-ids="video_fundamentals,video_modelling" data-achievements="first_lesson,model_maker">Mark lessons complete (+25%)</button>
+        </div>
+        <div class="lesson-media">
+          <img class="lesson-image" src="logo%20%26%20icon/modelling-thumbnail.png" alt="3D modelling lesson artwork" />
+          <div class="video-embed">
+            <iframe class="youtube-lesson-player" src="https://www.youtube.com/embed/nIoXOplUvAw?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="Blender modelling tutorial" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p class="media-caption">Blender modelling tutorial</p>
+        </div>
+      </article>
+      <nav class="lesson-page-turn" aria-label="Lesson navigation">
+        <a href="index.html#lessons-section">← All lessons</a>
+        <a href="materials.html">Next: Materials →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="site-audio.js"></script>
+  <script src="lesson.js"></script>
+</body>
+</html>

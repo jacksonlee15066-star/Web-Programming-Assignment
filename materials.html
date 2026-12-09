@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn how Blender materials use shaders, colour, roughness and lighting." />
+  <title>Materials &amp; Texturing Lesson | Blender Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="full-page">
+    <header class="lesson-site-header">
+      <a class="lesson-site-brand" href="index.html">Blender Academy</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="modelling.html">Modelling</a>
+        <a href="materials.html" aria-current="page">Materials</a>
+        <a href="animation.html">Animation</a>
+      </nav>
+    </header>
+    <main class="standalone-lesson">
+      <span class="lesson-number">LESSON 02 · MATERIALS &amp; TEXTURING</span>
+      <h1>Give your model colour and character</h1>
+      <p class="standalone-lesson-intro">Materials describe how a surface looks under light. Learn the core Principled BSDF controls, then compare how small changes to colour and roughness affect the final render.</p>
+      <article class="lesson-page">
+        <div class="lesson-copy">
+          <h2>Build a simple material</h2>
+          <p>In the Shader Editor, connect a Principled BSDF shader to Material Output. The base colour sets the surface colour, roughness controls reflection sharpness, and metallic changes how metal-like the surface appears.</p>
+          <ul class="lesson-points">
+            <li>Select the object and create a material in Material Properties.</li>
+            <li>Choose a base colour with enough contrast from the background.</li>
+            <li>Raise roughness for a softer, matte reflection; lower it for a sharper reflection.</li>
+            <li>Use a light and rendered preview to judge the material.</li>
+          </ul>
+          <a class="text-link-btn lesson-resource" href="https://www.blender.org/support/tutorials/" target="_blank" rel="noopener noreferrer">More Blender tutorials ↗</a>
+          <div class="lesson-practice">
+            <h2>Try it: compare two finishes</h2>
+            <ol>
+              <li>Duplicate a simple object and give both copies the same base colour.</li>
+              <li>Set one material roughness high and the other low.</li>
+              <li>Move a light until the reflection difference is easy to see.</li>
+            </ol>
+          </div>
+          <button type="button" class="btn btn-green lesson-complete-btn" data-complete-lesson data-task-ids="video_materials" data-achievements="first_lesson,texture_pro">Mark lesson complete (+15%)</button>
+        </div>
+        <div class="lesson-media">
+          <img class="lesson-image" src="logo%20%26%20icon/Materials%20%26%20Texturing.png" alt="Materials and texturing lesson artwork" />
+          <div class="video-embed">
+            <iframe class="youtube-lesson-player" src="https://www.youtube.com/embed/nIoXOplUvAw?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="Blender materials and texturing tutorial" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p class="media-caption">Blender materials and texturing tutorial</p>
+        </div>
+      </article>
+      <nav class="lesson-page-turn" aria-label="Lesson navigation">
+        <a href="modelling.html">← Previous: Modelling</a>
+        <a href="animation.html">Next: Animation →</a>
+      </nav>
+    </main>
+  </div>
+  <script src="site-audio.js"></script>
+  <script src="lesson.js"></script>
+</body>
+</html>
