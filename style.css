@@ -2211,18 +2211,6 @@ input {
   box-shadow: 0 8px 22px rgba(35, 32, 30, 0.06);
 }
 
-.course-topbar .top-nav-link {
-  white-space: nowrap;
-}
-
-.course-brand-logo {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
 .video-course-home-card {
   color: inherit;
 }
@@ -2600,17 +2588,6 @@ input {
   .course-topbar {
     flex-wrap: wrap;
     gap: 8px;
-  }
-  .course-topbar .top-nav {
-    display: flex;
-    order: 3;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  .course-topbar .top-nav-link {
-    padding: 6px 10px;
-    font-size: 0.76rem;
   }
 }
 
