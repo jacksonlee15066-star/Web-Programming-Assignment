@@ -204,49 +204,49 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Introduction',
       category: 'introduction',
       description: 'Get familiar with Blender’s interface, viewport navigation, selection, transforms and workspaces.',
-      image: 'logo%20%26%20icon/fundamentals-banner.png',
+      image: 'logo%20%26%20icon/interaction/intro.png',
       alt: 'Blender interface learning stage'
     },
     {
       name: 'Modeling',
       category: 'modeling',
       description: 'Build and edit mesh objects using selection modes, extrusion, loop cuts, bevels and the Knife tool.',
-      image: 'logo%20%26%20icon/modelling-thumbnail.png',
+      image: 'logo%20%26%20icon/interaction/model.png',
       alt: 'Blender modelling workflow illustration'
     },
     {
       name: 'Texturing',
       category: 'texturing',
       description: 'Prepare UV maps, seams and clean unwraps so 2D textures fit your 3D surfaces.',
-      image: 'logo%20%26%20icon/Materials%20%26%20Texturing.png',
+      image: 'logo%20%26%20icon/interaction/texture.png',
       alt: 'Blender texturing and UV workflow illustration'
     },
     {
       name: 'Shading',
       category: 'shading',
       description: 'Create materials with shader nodes and adjust surface colour, roughness and metallic response.',
-      image: 'logo%20%26%20icon/Materials%20%26%20Texturing.png',
+      image: 'logo%20%26%20icon/interaction/shade.png',
       alt: 'Blender shading and materials workflow illustration'
     },
     {
       name: 'Lighting',
       category: 'lighting',
       description: 'Choose light types and arrange a simple three-point setup to reveal shape and surface detail.',
-      image: 'logo%20%26%20icon/rendering-thumbnail.png',
+      image: 'logo%20%26%20icon/interaction/light.png',
       alt: 'Blender lighting workflow illustration'
     },
     {
       name: 'Rigging',
       category: 'rigging',
       description: 'Build armatures and use constraints and inverse kinematics to control a character or object.',
-      image: 'logo%20%26%20icon/animation-thumbnail.png',
+      image: 'logo%20%26%20icon/interaction/rig.png',
       alt: 'Blender rigging workflow illustration'
     },
     {
       name: 'Render',
       category: 'rendering',
       description: 'Set render dimensions and output options, then produce a final image from the camera.',
-      image: 'logo%20%26%20icon/rendering-thumbnail.png',
+      image: 'logo%20%26%20icon/interaction/render.png',
       alt: 'Blender rendering workflow illustration'
     }
   ];
@@ -269,7 +269,12 @@ document.addEventListener('DOMContentLoaded', () => {
       button.setAttribute('aria-pressed', String(isSelected));
     });
     workflowDetail.textContent = stage.description;
-    workflowImage.src = stage.image;
+    if (workflowImage.getAttribute('src') !== stage.image) {
+      workflowImage.classList.remove('workflow-image-enter');
+      workflowImage.src = stage.image;
+      void workflowImage.offsetWidth;
+      workflowImage.classList.add('workflow-image-enter');
+    }
     workflowImage.alt = stage.alt;
     workflowTopicLink.href = `video-courses.html?category=${encodeURIComponent(stage.category)}`;
     workflowPosition.textContent = `Stage ${selectedStep + 1} of ${workflowStages.length}: ${stage.name}`;
@@ -500,10 +505,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const onPostsError = (error) => {
       communitySetupNotice.style.display = '';
-      const errorText = `${error.code || ''} ${error.message || ''}`.toLowerCase();
-      communitySetupNotice.textContent = errorText.includes('permission_denied') || errorText.includes('permission denied')
-        ? 'Community access was denied. Publish database.rules.json in Firebase Console → Realtime Database → Rules, then reload.'
-        : 'Community posts could not load. Check the Realtime Database URL, rules, and internet connection.';
+      communitySetupNotice.textContent = !firebaseUser
+        ? 'Sign in with Google to join the Blender Academy community.'
+        : 'The community is unavailable right now. Please try again later.';
       console.error('Firebase community feed failed:', error);
     };
     postsRef.on('value', onPostsValue, onPostsError);
@@ -697,7 +701,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!connected) loadLocalPosts();
   }).catch((error) => {
     communitySetupNotice.style.display = '';
-    communitySetupNotice.textContent = 'Firebase could not connect. Check Authorized Domains and Realtime Database rules.';
+    communitySetupNotice.textContent = !firebaseUser
+      ? 'Sign in with Google to join the Blender Academy community.'
+      : 'The community is unavailable right now. Please try again later.';
     console.error('Firebase community initialization failed:', error);
     loadLocalPosts();
   });

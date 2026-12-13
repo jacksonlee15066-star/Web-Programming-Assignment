@@ -1,7 +1,6 @@
 (() => {
   const STORAGE_KEY = 'ba_video_course_state_v1';
   const VIDEO_ROOT = 'Tutorial%20Videos%EF%BC%88%E6%95%99%E5%AD%A6%E8%A7%86%E9%A2%91%EF%BC%89';
-  const video = (id, title, file) => ({ id, title, file });
   const youtubeVideo = (id, title, youtubeId) => ({ id, title, youtubeId });
   const question = (text, answers, correct) => ({ text, answers, correct });
   let youtubeApiPromise = null;
@@ -65,14 +64,14 @@
       description: 'Build and edit mesh objects with extrusion, loop cuts, bevels, selection modes and the Knife tool.',
       image: 'logo%20%26%20icon/modelling-thumbnail.png',
       videos: [
-        video('modeling-intro', 'Introduction to Modeling', 'introtomodeling.mp4'),
-        video('creating-meshes', 'Creating Meshes', 'creatingmeshes.mp4'),
-        video('object-edit-mode', 'Object Mode and Edit Mode', 'objecteditmode.mp4'),
-        video('mesh-selection-mode', 'Mesh Selection Modes', 'meshselectionmode.mp4'),
-        video('extrude', 'Extrude Tool', 'Extrude.mp4'),
-        video('loop-cut', 'Loop Cut', 'loopcut.mp4'),
-        video('bevel-tool', 'Bevel Tool', 'bevel-tool.mp4'),
-        video('knife-tool', 'Knife Tool', 'Knife Tool.mp4')
+        youtubeVideo('modeling-intro', 'Introduction to Modeling', '5sXMT3ETNqI'),
+        youtubeVideo('creating-meshes', 'Creating Meshes', 'Tj4pzUoFJZ0'),
+        youtubeVideo('object-edit-mode', 'Object Mode and Edit Mode', 'Dg9_5NTlBwc'),
+        youtubeVideo('mesh-selection-mode', 'Mesh Selection Modes', 'B4B3_SXXPRU'),
+        youtubeVideo('extrude', 'Extrude Tool', '7JWN8fgxoI0'),
+        youtubeVideo('loop-cut', 'Loop Cut', '_NlT_fqRd_s'),
+        youtubeVideo('bevel-tool', 'Bevel Tool', '4UDPcjYzm3I'),
+        youtubeVideo('knife-tool', 'Knife Tool', 'VwJ6unNttFc')
       ],
       quiz: [
         question('Which three elements make up a polygon mesh?', ['Vertices, edges and faces', 'Bones, lights and cameras', 'Layers, frames and pixels'], 0),
@@ -94,8 +93,8 @@
       description: 'Prepare mesh surfaces for image textures with UV maps, seams and clean unwrapping.',
       image: 'logo%20%26%20icon/Materials%20%26%20Texturing.png',
       videos: [
-        video('texturing-intro', 'Introduction to Texturing', 'intro-to-texturing.mp4'),
-        video('uv-unwrapping', 'UV Unwrapping', 'uv-unwrapping.mp4')
+        youtubeVideo('texturing-intro', 'Introduction to Texturing', '4mvMR12i8zc'),
+        youtubeVideo('uv-unwrapping', 'UV Unwrapping', '9AjAHWFkjP4')
       ],
       quiz: [
         question('What does a UV map represent?', ['A 2D layout of a 3D surface', 'A light source in the scene', 'A list of animation frames'], 0),
@@ -117,7 +116,7 @@
       description: 'Create surface appearance with Blender materials, shader nodes and the Principled BSDF.',
       image: 'logo%20%26%20icon/Materials%20%26%20Texturing.png',
       videos: [
-        video('shading-intro', 'Introduction to Shading', 'intro-to-shading.mp4')
+        youtubeVideo('shading-intro', 'Introduction to Shading', 'BR_vvkq4uog')
       ],
       quiz: [
         question('What does a material describe?', ['How a surface looks and responds to light', 'How a camera moves', 'How objects are organized into collections'], 0),
@@ -162,14 +161,14 @@
       description: 'Build armatures, connect bones to meshes and use constraints and inverse kinematics.',
       image: 'logo%20%26%20icon/animation-thumbnail.png',
       videos: [
-        video('rigging-intro', 'Introduction to Rigging', 'rigging-intro.mp4'),
-        video('armatures', 'Armatures', 'armatures.mp4'),
-        video('parenting', 'Parenting Objects and Bones', 'parenting.mp4'),
-        video('bone-layers', 'Organizing Bone Layers', 'bone-layers.mp4'),
-        video('inverse-kinematics', 'Inverse Kinematics', 'inverse-kinematics.mp4'),
-        video('copy-limit-constraint', 'Copy and Limit Constraints', 'copy-limit-constraint.mp4'),
-        video('tracking-constraints', 'Tracking Constraints', 'tracking-constraints.mp4'),
-        video('transform-constraints', 'Transform Constraints', 'transform-constraints.mp4')
+        youtubeVideo('rigging-intro', 'Introduction to Rigging', '06DzmVzTiE8'),
+        youtubeVideo('armatures', 'Armatures', 'FIfrBVDfBpM'),
+        youtubeVideo('parenting', 'Parenting Objects and Bones', 'xEh-llCzRSQ'),
+        youtubeVideo('bone-layers', 'Organizing Bone Layers', 'RJc_Q4lgGpI'),
+        youtubeVideo('inverse-kinematics', 'Inverse Kinematics', 'yoVonk6Ufms'),
+        youtubeVideo('copy-limit-constraint', 'Copy and Limit Constraints', 'v1U2bB0-Rnw'),
+        youtubeVideo('tracking-constraints', 'Tracking Constraints', 'j1g9yMRuvR0'),
+        youtubeVideo('transform-constraints', 'Transform Constraints', 'A084tAfUIFg')
       ],
       quiz: [
         question('What is an Armature used for?', ['A skeletal structure to pose and deform a character', 'A camera output format', 'A texture image'], 0),
@@ -191,9 +190,9 @@
       description: 'Set render dimensions and output options, then produce a final image from the camera.',
       image: 'logo%20%26%20icon/rendering-thumbnail.png',
       videos: [
-        video('render-settings-intro', 'Introduction to Render Settings', 'render-settings-introduction.mp4'),
-        video('render-dimensions', 'Render Dimensions and Metadata', 'render-dimensions-metadata.mp4'),
-        video('render-output-settings', 'Render Output Settings', 'render-output-settings.mp4')
+        youtubeVideo('render-settings-intro', 'Introduction to Render Settings', 'j9gF27-UQg8'),
+        youtubeVideo('render-dimensions', 'Render Dimensions and Metadata', 'pSdybOuSd4k'),
+        youtubeVideo('render-output-settings', 'Render Output Settings', 'pf0TxSeyjDg')
       ],
       quiz: [
         question('What does the active camera determine?', ['The view used for the final render', 'The location of every light', 'The UV layout'], 0),
@@ -414,15 +413,15 @@
       const link = `video-courses.html?category=${encodeURIComponent(course.id)}`;
       const titleSearch = `${course.title} ${course.description}`.toLowerCase();
       const lessonLabel = course.videos.length === 1 ? 'video lesson' : 'video lessons';
-      return `<article class="course-card video-course-home-card" data-title="${escapeHtml(titleSearch)}">
+      return `<a class="course-card video-course-home-card" href="${link}" data-title="${escapeHtml(titleSearch)}" aria-label="Open ${escapeHtml(course.title)} video course">
         <div class="card-media">
           <img src="${course.image}" alt="${escapeHtml(course.title)}" loading="lazy" />
-          <a class="media-play-btn" href="${link}" aria-label="Open ${escapeHtml(course.title)} video course"><i data-lucide="play"></i></a>
+          <span class="media-play-btn" aria-hidden="true"><i data-lucide="play"></i></span>
         </div>
         <div class="card-body">
           <h3>${escapeHtml(course.title)}</h3>
           <p>${escapeHtml(course.description)}</p>
-          <a class="full-lesson-link" href="${link}">Open ${course.videos.length} ${lessonLabel} →</a>
+          <span class="full-lesson-link">Open ${course.videos.length} ${lessonLabel} →</span>
           <div class="card-footer">
             <div class="meta-pills">
               <span class="pill pill-beginner">${course.videos.length} ${course.videos.length === 1 ? 'video' : 'videos'}</span>
@@ -430,7 +429,7 @@
             </div>
           </div>
         </div>
-      </article>`;
+      </a>`;
     }).join('');
     if (window.lucide) lucide.createIcons();
   }
