@@ -295,7 +295,13 @@
             </div>
           </div>
         </div>
-        <img id="workflowImage" src="logo%20%26%20icon/interaction/intro.png" alt="Blender interface learning stage" loading="lazy" />
+        <div class="workflow-media" id="workflowMedia">
+          <button type="button" class="workflow-image-trigger" id="workflowImageTrigger" aria-label="Animate Introduction stage" aria-controls="workflowAnimation">
+            <img id="workflowImage" src="logo%20%26%20icon/interaction/intro.png" alt="Blender interface learning stage" loading="lazy" />
+          </button>
+          <video id="workflowAnimation" loop playsinline preload="none" aria-label="Introduction stage animation" hidden></video>
+          <p class="workflow-video-error" id="workflowVideoError" role="status" hidden>Animation could not start. Please try again.</p>
+        </div>
       </section>
 
     </section>

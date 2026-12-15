@@ -1868,24 +1868,65 @@ input {
   background: var(--bg-cream);
 }
 
-.interactive-workshop > img {
+.workflow-media {
   width: 100%;
-  max-height: 280px;
+}
+
+.workflow-image-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
   padding: 8px;
+  overflow: hidden;
+  border: 0;
   border-radius: var(--radius-md);
   background: rgba(255, 253, 248, 0.72);
+  cursor: pointer;
+}
+
+.workflow-image-trigger > img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  border-radius: var(--radius-md);
   object-fit: contain;
   animation: workflow-image-float 4.5s ease-in-out infinite;
   transition: transform 280ms ease;
   will-change: transform, translate;
 }
 
-.interactive-workshop > img:hover {
+.workflow-image-trigger:hover > img {
   transform: scale(1.02);
 }
 
-.interactive-workshop > img.workflow-image-enter {
+.workflow-image-trigger:focus-visible {
+  outline: 3px solid rgba(243, 130, 35, 0.65);
+  outline-offset: 3px;
+}
+
+.workflow-image-trigger > img.workflow-image-enter {
   animation: workflow-image-enter 320ms ease-out both, workflow-image-float 4.5s ease-in-out 320ms infinite;
+}
+
+.workflow-media > video {
+  display: block;
+  width: 100%;
+  max-height: 296px;
+  border-radius: var(--radius-md);
+  background: #1e221d;
+  object-fit: contain;
+}
+
+.workflow-media > video[hidden],
+.workflow-image-trigger[hidden],
+.workflow-video-error[hidden] {
+  display: none;
+}
+
+.workflow-video-error {
+  margin: 8px 0 0;
+  color: #a33b2d;
+  font-size: 0.85rem;
 }
 
 @keyframes workflow-image-float {
@@ -2118,8 +2159,11 @@ input {
     grid-template-columns: 1fr;
     padding: 18px;
   }
-  .interactive-workshop > img {
+  .workflow-image-trigger > img {
     max-height: 180px;
+  }
+  .workflow-media > video {
+    max-height: 196px;
   }
   .workflow-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));

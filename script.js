@@ -205,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'introduction',
       description: 'Get familiar with Blender’s interface, viewport navigation, selection, transforms and workspaces.',
       image: 'logo%20%26%20icon/interaction/intro.png',
+      video: 'logo%20%26%20icon/interaction/intro.mp4',
       alt: 'Blender interface learning stage'
     },
     {
@@ -212,6 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'modeling',
       description: 'Build and edit mesh objects using selection modes, extrusion, loop cuts, bevels and the Knife tool.',
       image: 'logo%20%26%20icon/interaction/model.png',
+      video: 'logo%20%26%20icon/interaction/model.mp4',
       alt: 'Blender modelling workflow illustration'
     },
     {
@@ -219,6 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'texturing',
       description: 'Prepare UV maps, seams and clean unwraps so 2D textures fit your 3D surfaces.',
       image: 'logo%20%26%20icon/interaction/texture.png',
+      video: 'logo%20%26%20icon/interaction/texture.mp4',
       alt: 'Blender texturing and UV workflow illustration'
     },
     {
@@ -226,6 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'shading',
       description: 'Create materials with shader nodes and adjust surface colour, roughness and metallic response.',
       image: 'logo%20%26%20icon/interaction/shade.png',
+      video: 'logo%20%26%20icon/interaction/shade.mp4',
       alt: 'Blender shading and materials workflow illustration'
     },
     {
@@ -233,6 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'lighting',
       description: 'Choose light types and arrange a simple three-point setup to reveal shape and surface detail.',
       image: 'logo%20%26%20icon/interaction/light.png',
+      video: 'logo%20%26%20icon/interaction/light.mp4',
       alt: 'Blender lighting workflow illustration'
     },
     {
@@ -240,6 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'rigging',
       description: 'Build armatures and use constraints and inverse kinematics to control a character or object.',
       image: 'logo%20%26%20icon/interaction/rig.png',
+      video: 'logo%20%26%20icon/interaction/rig.mp4',
       alt: 'Blender rigging workflow illustration'
     },
     {
@@ -247,12 +253,16 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'rendering',
       description: 'Set render dimensions and output options, then produce a final image from the camera.',
       image: 'logo%20%26%20icon/interaction/render.png',
+      video: 'logo%20%26%20icon/interaction/render.mp4',
       alt: 'Blender rendering workflow illustration'
     }
   ];
   const workflowButtons = Array.from(document.querySelectorAll('[data-workflow-step]'));
   const workflowDetail = document.getElementById('workflowDetail');
   const workflowImage = document.getElementById('workflowImage');
+  const workflowImageTrigger = document.getElementById('workflowImageTrigger');
+  const workflowAnimation = document.getElementById('workflowAnimation');
+  const workflowVideoError = document.getElementById('workflowVideoError');
   const workflowPosition = document.getElementById('workflowPosition');
   const workflowTopicLink = document.getElementById('workflowTopicLink');
   const workflowPrevious = document.getElementById('workflowPrevious');
@@ -269,6 +279,12 @@ document.addEventListener('DOMContentLoaded', () => {
       button.setAttribute('aria-pressed', String(isSelected));
     });
     workflowDetail.textContent = stage.description;
+    workflowAnimation.pause();
+    workflowAnimation.removeAttribute('src');
+    workflowAnimation.load();
+    workflowAnimation.hidden = true;
+    workflowImageTrigger.hidden = false;
+    workflowVideoError.hidden = true;
     if (workflowImage.getAttribute('src') !== stage.image) {
       workflowImage.classList.remove('workflow-image-enter');
       workflowImage.src = stage.image;
@@ -276,6 +292,8 @@ document.addEventListener('DOMContentLoaded', () => {
       workflowImage.classList.add('workflow-image-enter');
     }
     workflowImage.alt = stage.alt;
+    workflowImageTrigger.setAttribute('aria-label', `Animate ${stage.name} stage`);
+    workflowAnimation.setAttribute('aria-label', `${stage.name} stage animation`);
     workflowTopicLink.href = `video-courses.html?category=${encodeURIComponent(stage.category)}`;
     workflowPosition.textContent = `Stage ${selectedStep + 1} of ${workflowStages.length}: ${stage.name}`;
     workflowPrevious.disabled = selectedStep === 0;
@@ -285,6 +303,22 @@ document.addEventListener('DOMContentLoaded', () => {
   workflowButtons.forEach((button) => {
     button.addEventListener('click', () => {
       selectWorkflowStep(Number(button.dataset.workflowStep));
+    });
+  });
+  workflowImageTrigger.addEventListener('click', () => {
+    const selectedStep = activeWorkflowStep;
+    const stage = workflowStages[selectedStep];
+    workflowAnimation.src = stage.video;
+    workflowAnimation.hidden = false;
+    workflowImageTrigger.hidden = true;
+    workflowVideoError.hidden = true;
+    workflowAnimation.play().catch((error) => {
+      if (activeWorkflowStep !== selectedStep) return;
+      workflowAnimation.pause();
+      workflowAnimation.hidden = true;
+      workflowImageTrigger.hidden = false;
+      workflowVideoError.hidden = false;
+      console.error(`Could not start the ${stage.name} animation:`, error);
     });
   });
   workflowPrevious.addEventListener('click', () => selectWorkflowStep(activeWorkflowStep - 1));
