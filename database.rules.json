@@ -2,12 +2,6 @@
   "rules": {
     ".read": false,
     ".write": false,
-    "userProgress": {
-      "$uid": {
-        ".read": "auth != null && auth.uid == $uid",
-        ".write": "auth != null && auth.uid == $uid"
-      }
-    },
     "communityPosts": {
       ".read": true,
       ".indexOn": ["createdAt"],
