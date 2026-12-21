@@ -63,9 +63,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let achievements = readAchievements();
 
   function readCourseProgress() {
-    if (window.BlenderProgress) {
-      return window.BlenderProgress.read(COURSE_STATE_KEY);
-    }
     try {
       const saved = JSON.parse(localStorage.getItem(COURSE_STATE_KEY) || '{}');
       return {
@@ -80,10 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function readAchievements() {
-    if (window.BlenderProgress) {
-      const saved = window.BlenderProgress.read('ba_achievements_v1');
-      return Array.isArray(saved) ? saved : [];
-    }
     try {
       const saved = JSON.parse(localStorage.getItem('ba_achievements_v1') || '[]');
       return Array.isArray(saved) ? saved : [];
@@ -119,11 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function unlockAchievement(id) {
     if (achievements.includes(id)) return;
     achievements.push(id);
-    if (window.BlenderProgress) {
-      window.BlenderProgress.write('ba_achievements_v1', achievements);
-    } else {
-      localStorage.setItem('ba_achievements_v1', JSON.stringify(achievements));
-    }
+    localStorage.setItem('ba_achievements_v1', JSON.stringify(achievements));
     renderAchievements();
     const achievementNames = {
       first_lesson: ['First Lesson', 'badge-first-lesson.png'],
@@ -164,11 +153,6 @@ document.addEventListener('DOMContentLoaded', () => {
       renderAchievements();
       renderProgress();
     }
-  });
-  window.addEventListener('ba:progress-loaded', () => {
-    achievements = readAchievements();
-    renderAchievements();
-    renderProgress();
   });
 
   const infoModal = document.getElementById('infoModal');
