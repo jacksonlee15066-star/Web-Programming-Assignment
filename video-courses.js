@@ -220,6 +220,9 @@
   }
 
   function readSavedProgress() {
+    if (window.BlenderProgress) {
+      return window.BlenderProgress.read(STORAGE_KEY);
+    }
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       return saved && typeof saved === 'object' ? saved : {};
@@ -246,7 +249,11 @@
   };
 
   function saveProgress() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (window.BlenderProgress) {
+      window.BlenderProgress.write(STORAGE_KEY, state);
+    } else {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
     updateCourseAchievements();
     renderContinueLearningCard();
   }
@@ -384,12 +391,17 @@
 
   function updateCourseAchievements() {
     let unlocked;
-    try {
-      const saved = JSON.parse(localStorage.getItem('ba_achievements_v1') || '[]');
+    if (window.BlenderProgress) {
+      const saved = window.BlenderProgress.read('ba_achievements_v1');
       unlocked = Array.isArray(saved) ? saved : [];
-    } catch (error) {
-      console.error('Saved achievements could not be read:', error);
-      unlocked = [];
+    } else {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ba_achievements_v1') || '[]');
+        unlocked = Array.isArray(saved) ? saved : [];
+      } catch (error) {
+        console.error('Saved achievements could not be read:', error);
+        unlocked = [];
+      }
     }
     const completed = new Set(state.completedVideos);
     const earned = [
@@ -401,7 +413,11 @@
     const newlyEarned = earned.filter((id) => !unlocked.includes(id));
     if (!newlyEarned.length) return;
     const updated = [...unlocked, ...newlyEarned];
-    localStorage.setItem('ba_achievements_v1', JSON.stringify(updated));
+    if (window.BlenderProgress) {
+      window.BlenderProgress.write('ba_achievements_v1', updated);
+    } else {
+      localStorage.setItem('ba_achievements_v1', JSON.stringify(updated));
+    }
     newlyEarned.forEach(showCourseAchievement);
     window.dispatchEvent(new CustomEvent('ba:achievements-updated', { detail: updated }));
   }
@@ -864,6 +880,15 @@
         selectCourse(requestedCategory, true, new URLSearchParams(window.location.search).get('lesson'));
       }
     }
+
+    window.addEventListener('ba:progress-loaded', () => {
+      refreshProgressState();
+      renderCourseCards();
+      updateSummary();
+      if (activeCourse) {
+        renderLessons(new URLSearchParams(window.location.search).get('lesson'));
+      }
+    });
   }
 
   refreshProgressState();
@@ -879,6 +904,12 @@
   });
   window.addEventListener('storage', (event) => {
     if (event.key !== STORAGE_KEY) return;
+    refreshProgressState();
+    renderHomeCards();
+    renderContinueLearningCard();
+    updateCourseAchievements();
+  });
+  window.addEventListener('ba:progress-loaded', () => {
     refreshProgressState();
     renderHomeCards();
     renderContinueLearningCard();

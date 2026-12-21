@@ -1,7 +1,14 @@
 document.querySelectorAll('[data-complete-lesson]').forEach((button) => {
   const taskIds = button.dataset.taskIds.split(',');
   const achievementIds = button.dataset.achievements.split(',');
-  const completedTasks = JSON.parse(localStorage.getItem('ba_done_tasks_v5') || '[]');
+  function readDoneTasks() {
+    if (window.BlenderProgress) {
+      const saved = window.BlenderProgress.read('ba_done_tasks_v5');
+      return Array.isArray(saved) ? saved : [];
+    }
+    return JSON.parse(localStorage.getItem('ba_done_tasks_v5') || '[]');
+  }
+  let completedTasks = readDoneTasks();
 
   function setCompletedState() {
     const alreadyComplete = taskIds.every((taskId) => completedTasks.includes(taskId));
@@ -14,7 +21,7 @@ document.querySelectorAll('[data-complete-lesson]').forEach((button) => {
   setCompletedState();
 
   button.addEventListener('click', () => {
-    const done = JSON.parse(localStorage.getItem('ba_done_tasks_v5') || '[]');
+    const done = readDoneTasks();
     const newTasks = taskIds.filter((taskId) => !done.includes(taskId));
     if (!newTasks.length) {
       setCompletedState();
@@ -22,8 +29,14 @@ document.querySelectorAll('[data-complete-lesson]').forEach((button) => {
     }
 
     done.push(...newTasks);
-    localStorage.setItem('ba_done_tasks_v5', JSON.stringify(done));
-    const currentProgress = Number(localStorage.getItem('ba_progress_v5') || '0');
+    if (window.BlenderProgress) {
+      window.BlenderProgress.write('ba_done_tasks_v5', done);
+    } else {
+      localStorage.setItem('ba_done_tasks_v5', JSON.stringify(done));
+    }
+    const currentProgress = window.BlenderProgress
+      ? Number(window.BlenderProgress.read('ba_progress_v5') || 0)
+      : Number(localStorage.getItem('ba_progress_v5') || '0');
     const taskProgress = {
       video_fundamentals: 10,
       video_modelling: 15,
@@ -31,7 +44,12 @@ document.querySelectorAll('[data-complete-lesson]').forEach((button) => {
       video_animation: 20
     };
     const gainedProgress = newTasks.reduce((total, taskId) => total + (taskProgress[taskId] || 0), 0);
-    localStorage.setItem('ba_progress_v5', String(Math.min(100, currentProgress + gainedProgress)));
+    const nextProgress = Math.min(100, currentProgress + gainedProgress);
+    if (window.BlenderProgress) {
+      window.BlenderProgress.write('ba_progress_v5', nextProgress);
+    } else {
+      localStorage.setItem('ba_progress_v5', String(nextProgress));
+    }
 
     const achievementDefinitions = {
       first_lesson: { name: 'First Lesson', image: 'badge-first-lesson.png' },
@@ -39,12 +57,18 @@ document.querySelectorAll('[data-complete-lesson]').forEach((button) => {
       texture_pro: { name: 'Texture Pro', image: 'badge-texture-pro.png' },
       animator: { name: 'Animator', image: 'badge-animator.png' }
     };
-    const unlocked = JSON.parse(localStorage.getItem('ba_achievements_v1') || '[]');
+    const unlocked = window.BlenderProgress
+      ? (window.BlenderProgress.read('ba_achievements_v1') || [])
+      : JSON.parse(localStorage.getItem('ba_achievements_v1') || '[]');
     const newAchievements = achievementIds
       .filter((id) => !unlocked.includes(id) && achievementDefinitions[id])
       .map((id) => ({ id, ...achievementDefinitions[id] }));
     unlocked.push(...newAchievements.map((achievement) => achievement.id));
-    localStorage.setItem('ba_achievements_v1', JSON.stringify(unlocked));
+    if (window.BlenderProgress) {
+      window.BlenderProgress.write('ba_achievements_v1', unlocked);
+    } else {
+      localStorage.setItem('ba_achievements_v1', JSON.stringify(unlocked));
+    }
 
     newAchievements.forEach((achievement, index) => {
       window.setTimeout(() => {
@@ -71,5 +95,22 @@ document.querySelectorAll('[data-complete-lesson]').forEach((button) => {
     window.setTimeout(() => {
       new Audio('Audio & Sound Effects/lesson-complete.mp3').play().catch(() => {});
     }, 110);
+  });
+});
+window.addEventListener('ba:progress-loaded', () => {
+  document.querySelectorAll('[data-complete-lesson]').forEach((button) => {
+    const taskIds = button.dataset.taskIds.split(',');
+    const completedTasks = window.BlenderProgress
+      ? window.BlenderProgress.read('ba_done_tasks_v5')
+      : JSON.parse(localStorage.getItem('ba_done_tasks_v5') || '[]');
+    const alreadyComplete = Array.isArray(completedTasks) &&
+      taskIds.every((taskId) => completedTasks.includes(taskId));
+    if (alreadyComplete) {
+      button.textContent = 'Lesson completed \u2713';
+      button.disabled = true;
+    } else {
+      button.textContent = 'Complete lesson';
+      button.disabled = false;
+    }
   });
 });
